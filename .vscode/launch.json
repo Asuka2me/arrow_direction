@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "运行 arrow_direction_cli (Release)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/Release/arrow_direction_cli.exe",
+            "args": [
+                "F:/software/JetBrains/program/fdj--main/箭头方向/箭头方向",
+                "F:/software/JetBrains/program/arrow_direction/test_data/sample_labels.txt"
+            ],
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "D:/software/anc_env/pkgs/libopencv-5.0.0-qt6_hfadb9d5_603/Library/bin;${env:PATH}"
+                }
+            ],
+            "console": "integratedTerminal"
+        }
+    ]
+}

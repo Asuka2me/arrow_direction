@@ -1,0 +1,17 @@
+# Model files
+models/*.onnx
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.weights
+*.tflite
+*.pb
+*.engine
+*.trt
+
+# Build directories
+build/
+cmake-build-*/
+out/
