@@ -42,5 +42,7 @@ target_link_libraries(dataset_test PRIVATE
     arrow_direction
 )
 
-add_executable(test_app test.cpp)
-target_link_libraries(test_app PRIVATE arrow_direction)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/test.cpp")
+    add_executable(test_app test.cpp)
+    target_link_libraries(test_app PRIVATE arrow_direction)
+endif()

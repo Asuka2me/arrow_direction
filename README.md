@@ -20,7 +20,6 @@ arrow_direction/
 │   └── dataset_test.cpp        # 数据集批量测试示例（dataset_test）
 ├── models/
 │   └── arrow_model.onnx        # ONNX 模型文件（输入 [1,3,640,640]，输出 [1,11,8400]）
-└── test.cpp                    # 最小调用示例（test_app）
 ```
 
 > **对外集成最小必需文件**：`include/arrow_direction.h`、`src/arrow_direction.cpp`、`models/arrow_model.onnx`（如使用 CMake，可一并引入 `CMakeLists.txt`）。
@@ -160,10 +159,7 @@ arrow_dir::ArrowCheckResult res = detector.detectImage(bgr_frame, "frame_001");
 cmake -B build -DOpenCV_DIR="你的OpenCV路径/cmake"
 cmake --build build --config Release
 
-# 2. 运行示例程序（路径在 test.cpp 中修改）
-.\build\Release\test_app.exe
-
-# 3. 运行命令行工具（通过命令行传入图片路径和标签路径）
+# 2. 运行命令行工具（通过命令行传入图片路径和标签路径）
 .\build\Release\arrow_direction_cli.exe "<图片或文件夹路径>" "<标签路径>"
 ```
 
