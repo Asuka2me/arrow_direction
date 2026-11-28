@@ -32,3 +32,15 @@ add_executable(arrow_direction_cli
 target_link_libraries(arrow_direction_cli PRIVATE
     arrow_direction
 )
+
+# 数据集调用示例程序
+add_executable(dataset_test
+    src/dataset_test.cpp
+)
+
+target_link_libraries(dataset_test PRIVATE
+    arrow_direction
+)
+
+add_executable(test_app test.cpp)
+target_link_libraries(test_app PRIVATE arrow_direction)

@@ -15,4 +15,8 @@ models/*.onnx
 build/
 cmake-build-*/
 out/
-n.vscode/
+# IDE & temporary files
+.vscode/
+*.tmp
+*.log
+

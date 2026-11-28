@@ -3,9 +3,46 @@
 #include <iomanip>
 #include <iostream>
 #include <string>
+#include <vector>
 
 #if defined(_WIN32)
 #include <windows.h>
+#include <shellapi.h>
+#ifdef _MSC_VER
+#pragma comment(lib, "shell32.lib")
+#endif
+
+static std::vector<std::string> getUtf8Args(int argc, char* argv[]) {
+    std::vector<std::string> result;
+    int wargc = 0;
+    LPWSTR* wargv = CommandLineToArgvW(GetCommandLineW(), &wargc);
+    if (!wargv) {
+        for (int i = 0; i < argc; ++i) {
+            result.emplace_back(argv[i]);
+        }
+        return result;
+    }
+    for (int i = 0; i < wargc; ++i) {
+        const int len = WideCharToMultiByte(CP_UTF8, 0, wargv[i], -1, nullptr, 0, nullptr, nullptr);
+        if (len > 1) {
+            std::string s(static_cast<size_t>(len - 1), '\0');
+            WideCharToMultiByte(CP_UTF8, 0, wargv[i], -1, s.data(), len, nullptr, nullptr);
+            result.push_back(std::move(s));
+        } else {
+            result.emplace_back();
+        }
+    }
+    LocalFree(wargv);
+    return result;
+}
+#else
+static std::vector<std::string> getUtf8Args(int argc, char* argv[]) {
+    std::vector<std::string> result;
+    for (int i = 0; i < argc; ++i) {
+        result.emplace_back(argv[i]);
+    }
+    return result;
+}
 #endif
 
 int main(int argc, char* argv[]) {
@@ -13,7 +50,8 @@ int main(int argc, char* argv[]) {
     SetConsoleOutputCP(CP_UTF8);
 #endif
 
-    if (argc < 3) {
+    const std::vector<std::string> args = getUtf8Args(argc, argv);
+    if (args.size() < 3) {
         std::cout << "用法:\n"
                   << "  arrow_direction_cli <图片路径或文件夹> <标签txt或文件夹> [模型onnx路径]\n\n"
                   << "示例:\n"
@@ -22,9 +60,9 @@ int main(int argc, char* argv[]) {
         return 2;
     }
 
-    const std::string image_path = argv[1];
-    const std::string label_path = argv[2];
-    const std::string model_path = (argc >= 4) ? argv[3] : arrow_dir::DEFAULT_MODEL_PATH;
+    const std::string image_path = args[1];
+    const std::string label_path = args[2];
+    const std::string model_path = (args.size() >= 4) ? args[3] : arrow_dir::DEFAULT_MODEL_PATH;
 
     const auto results = arrow_dir::checkArrowDirectionBatch(image_path, label_path, model_path);
     if (results.empty()) {
